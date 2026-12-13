@@ -1,0 +1,19 @@
+{
+  "artifact": "track2_chain_anchor_v1",
+  "utc_day": "2026-12-13",
+  "generated_at_utc": "2026-12-13T13:00:03.010468Z",
+  "ledger_db": "execution_ledger.db",
+  "chain_row_count": 48221,
+  "max_seq": 48221,
+  "chain_head_hash": "b35d64aac3249c9759e94b436b65f717f43c63db4af10c7a386f35cfeed3addb",
+  "merkle_root_sha256": "cdb21cd7f4eb42fed6d50c7c53ba41b836a2c3e506fdeeaa41a642484c83a6c2",
+  "previous_anchor_sha256": "309c702c003980e55245af21f698a6314cc55ef3ff4600f776bf1819a1ff9d63",
+  "previous_anchor_file": "2026-12-12.json",
+  "code_commit": "b767d5a1f1595d53c8cad5ecd872fb87f8cd0f1f",
+  "algorithm": {
+    "leaves": "ledger_hash_chain.row_hash hex, seq ASC, full-chain prefix 1..max_seq",
+    "merkle": "anchoring/merkle.py compute_merkle_root \u2014 Bitcoin-style sha256(left||right), duplicate-last on odd, '0'*64 empty sentinel",
+    "row_hash": "sha256(ascii(prev_hash) || canonical_payload_utf8) [anchoring/hash_chain.py]"
+  },
+  "trust_bound": "v1: committed+pushed to public github.com/Nordvei/sage-track-record (operator-controlled remote). Defends against on-box tampering; NOT trustless. Upgrade path: OpenTimestamps / RFC3161 / Rekor / independent-operator witness."
+}
