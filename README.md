@@ -1,21 +1,22 @@
 # SAGE Track Record
 
-Public, timestamped predictions for Norwegian energy spot prices (NO1-NO5).
-Resolved daily against Nord Pool day-ahead auction results.
+Public, timestamped calls on the direction of Norwegian electricity spot prices (NO1-NO5),
+each graded against Nord Pool's day-ahead prices. No claim of predictive skill.
 
 ## Files
-- `predictions.csv` — Every prediction with timestamp (before market close)
-- `actuals.csv` — Actual prices from Nord Pool
-- `accuracy_log.csv` — Running accuracy by zone, week, month
+- `predictions.csv` — every call, with the time it was written (`created_at`) and its delivery hour (`target_time`)
+- `accuracy_log.csv` — share of right calls by zone, week and month
+
+The prices are Nord Pool's and are not passed on here (`actuals.csv` was removed in December 2026).
 
 ## How to verify
-1. Check prediction timestamp vs Nord Pool publication time
-2. Compare predicted direction vs actual price movement
-3. Git history proves no retroactive edits
+1. Compare `created_at` with the time at which Nord Pool published the price of the delivery hour. Many of these prices were already public when the call was written.
+2. Look the prices up at [Nord Pool](https://data.nordpoolgroup.com) and see where the price of the delivery hour stands against the price known when the call was written. BULLISH says higher, BEARISH lower, NEUTRAL about the same.
+3. The git history shows the changes made between the daily uploads.
 
 ## Current accuracy
 Updated daily at 14:00 CET.
 
 ## Source
 - Predictions: [SAGE](https://infinity-folder.no)
-- Actuals: [Nord Pool](https://data.nordpoolgroup.com)
+- Prices: [Nord Pool](https://data.nordpoolgroup.com)
